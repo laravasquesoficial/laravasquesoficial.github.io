@@ -14,6 +14,14 @@ h1 { font-size: 24px; margin-top: 12px; }
 ul { list-style: none; padding: 0; display: grid; gap: 14px; }
 li a, li span { display: block; padding: 18px 20px; border-radius: 18px; background: #fff; color: inherit; font-weight: 700; text-decoration: none; }
 li a:hover, li a:focus-visible { background: #2b1d1a; color: #fff; }
+.filtro { display: none; margin-bottom: 18px; }
+.js .filtro { display: block; }
+.filtro input { width: 100%; padding: 14px 18px; border: 1px solid #b89c90; border-radius: 18px; background: #fff; color: inherit; font: inherit; }
+.filtro div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+.filtro button { min-height: 44px; padding: 8px 16px; border: 1px solid #b89c90; border-radius: 22px; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+.filtro button[aria-pressed=true] { background: #2b1d1a; border-color: #2b1d1a; color: #fff; }
+:focus-visible { outline: 3px solid #a8573a; outline-offset: 2px; }
+[hidden] { display: none !important; }
 .nota { margin-top: 28px; font-size: 14px; color: #6b5550; }
 .nota a { color: inherit; }
 </style>
@@ -23,16 +31,44 @@ li a:hover, li a:focus-visible { background: #2b1d1a; color: #fff; }
   <img class="foto" src="foto.jpg" alt="Lara Vasques" width="112" height="112">
   <h1>@laravasques.oficial</h1>
   <p class="frase">Meus achados com o link certinho</p>
-  <ul>
-<li><a rel="sponsored nofollow" href="https://s.shopee.com.br/2gDU42B4s5">Garrafa térmica Hilee</a></li>
-<li><a rel="sponsored nofollow" href="https://s.shopee.com.br/30pqAayrnv">Blusa manga 3/4 com decote V</a></li>
-<li><a rel="sponsored nofollow" href="https://s.shopee.com.br/gRvOIGbo8">Vestido midi canelado com fenda</a></li>
-<li><a rel="sponsored nofollow" href="https://s.shopee.com.br/6L6I8j8JRR">Saia longa plissada</a></li>
-<li><a rel="sponsored nofollow" href="https://s.shopee.com.br/3LSgZCxb81">Blusa manga princesa</a></li>
-<li><a rel="sponsored nofollow" href="https://s.shopee.com.br/8VAmiiHavh">Calça reta de alfaiataria</a></li>
+  <div class="filtro">
+    <input type="search" id="busca" placeholder="Procure pelo nome do produto" aria-label="Procure pelo nome do produto" autocomplete="off">
+    <div><button type="button" data-cat="" aria-pressed="true">Tudo</button><button type="button" data-cat="Roupas" aria-pressed="false">Roupas</button><button type="button" data-cat="Casa e cozinha" aria-pressed="false">Casa e cozinha</button></div>
+  </div>
+  <ul id="lista">
+<li data-cat="Casa e cozinha"><a rel="sponsored nofollow" href="https://s.shopee.com.br/2gDU42B4s5">Garrafa térmica Hilee</a></li>
+<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/30pqAayrnv">Blusa manga 3/4 com decote V</a></li>
+<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/gRvOIGbo8">Vestido midi canelado com fenda</a></li>
+<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/6L6I8j8JRR">Saia longa plissada</a></li>
+<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/3LSgZCxb81">Blusa manga princesa</a></li>
+<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/8VAmiiHavh">Calça reta de alfaiataria</a></li>
   </ul>
+  <p id="vazio" role="status" hidden>Não achei nada com esse nome. Tente outra palavra.</p>
   <p class="nota">#publi: links de afiliado da Vai Que Vale. Se você comprar por eles, podemos receber comissão, sem custo extra. Confira o preço na loja: ele pode mudar.</p>
   <p class="nota"><a href="privacidade/">Privacidade</a> · <a href="termos/">Termos</a></p>
 </main>
+<script>
+document.documentElement.classList.add("js");
+const limpo = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const busca = document.getElementById("busca"), botoes = [...document.querySelectorAll(".filtro button")];
+const itens = [...document.querySelectorAll("#lista li")];
+let cat = "";
+function filtrar() {
+  const palavras = limpo(busca.value).split(/\s+/).filter(Boolean);
+  let achou = 0;
+  for (const li of itens) {
+    const nome = limpo(li.textContent + " " + (li.dataset.cat || ""));
+    li.hidden = !((!cat || li.dataset.cat === cat) && palavras.every(p => nome.includes(p)));
+    achou += !li.hidden;
+  }
+  document.getElementById("vazio").hidden = achou > 0;
+}
+busca.addEventListener("input", filtrar);
+for (const b of botoes) b.addEventListener("click", () => {
+  cat = b.dataset.cat;
+  botoes.forEach(x => x.setAttribute("aria-pressed", x === b));
+  filtrar();
+});
+</script>
 </body>
 </html>
