@@ -25,12 +25,16 @@ h2 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacin
 .pessoa b { display: block; font-size: 18px; line-height: 1.2; }
 .pessoa span { display: block; font-size: 15px; color: var(--suave); }
 .pessoa i { margin-left: auto; font-style: normal; font-weight: 800; font-size: 22px; }
+li img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; border: 2px solid var(--preto); flex: none; }
+li b { flex: 1; font-size: 16px; line-height: 1.25; }
+li em { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 8px; background: var(--vermelho); color: #fff; font-style: normal; font-size: 12px; vertical-align: 2px; }
+li small { flex: none; font-size: 13px; font-weight: 800; padding: 6px 10px; border-radius: 10px; background: var(--amarelo); border: 2px solid var(--preto); }
 ul { list-style: none; padding: 0; display: grid; gap: 12px; }
-li a, li span { display: block; padding: 16px 18px; color: inherit; font-weight: 750; text-decoration: none; text-align: center;
+li > a, li > span { display: flex; align-items: center; gap: 12px; padding: 10px 14px; color: inherit; font-weight: 750; text-decoration: none; text-align: left;
   background: var(--papel); border: 2.5px solid var(--preto); border-radius: 16px; box-shadow: 4px 4px 0 var(--preto);
   transition: transform .08s, box-shadow .08s; }
-li a:hover, a.pessoa:hover, .canal:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--preto); }
-li a:active, .canal:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--preto); }
+li > a:hover, a.pessoa:hover, .canal:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--preto); }
+li > a:active, .canal:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--preto); }
 .filtro { display: none; margin-bottom: 14px; }
 .js .filtro { display: block; }
 .filtro input { width: 100%; padding: 13px 16px; border: 2.5px solid var(--preto); border-radius: 16px; background: var(--papel); color: inherit; font: inherit; }
@@ -53,6 +57,24 @@ li a:active, .canal:active { transform: translate(4px, 4px); box-shadow: 0 0 0 v
     <p class="lema">Achado bom, preço bom, link certinho.</p>
   </header>
 
+  <h2>Os achados (toque para comprar)</h2>
+  <div class="filtro">
+    <input type="search" id="busca" placeholder="Procure pelo nome do produto" aria-label="Procure pelo nome do produto" autocomplete="off">
+    <div><button type="button" data-cat="" aria-pressed="true">Tudo</button><button type="button" data-cat="Roupas" aria-pressed="false">Roupas</button><button type="button" data-cat="Praia e viagem" aria-pressed="false">Praia e viagem</button><button type="button" data-cat="Casa e cozinha" aria-pressed="false">Casa e cozinha</button><button type="button" data-cat="Tecnologia" aria-pressed="false">Tecnologia</button></div>
+  </div>
+  <ul id="lista">
+<li data-cat="Tecnologia"><a rel="sponsored nofollow" href="https://s.shopee.com.br/20xzv8k414"><img src="img/20261222-reel-carregador-turbo/capa-f6e150cd.jpg" alt="" width="56" height="56" loading="lazy"><b>Carregador turbo<em>novo</em></b><small>Ver na loja ›</small></a></li>
+<li data-cat="Praia e viagem"><a rel="sponsored nofollow" href="https://s.shopee.com.br/4qI4uh9Tim"><img src="img/20261218-reel-cadeira-de-praia/capa-699c77b8.jpg" alt="" width="56" height="56" loading="lazy"><b>Cadeira de praia Mor</b><small>Ver na loja ›</small></a></li>
+<li data-cat="Casa e cozinha"><a rel="sponsored nofollow" href="https://s.shopee.com.br/115KkeznPP"><img src="img/20261217-reel-cascata-de-luz/capa-7c8c3c43.jpg" alt="" width="56" height="56" loading="lazy"><b>Cascata de luz Natal</b><small>Ver na loja ›</small></a></li>
+<li data-cat="Praia e viagem"><a rel="sponsored nofollow" href="https://s.shopee.com.br/8VBIlvmQm3"><img src="img/20261215-reel-conjunto-capa-de/capa-414e39aa.jpg" alt="" width="56" height="56" loading="lazy"><b>Conjunto capa de chuva</b><small>Ver na loja ›</small></a></li>
+<li data-cat="Casa e cozinha"><a rel="sponsored nofollow" href="https://s.shopee.com.br/2gDU42B4s5"><img src="img/05-reel-garrafa-lara/capa-b92c57d1.jpg" alt="" width="56" height="56" loading="lazy"><b>Garrafa térmica Hilee</b><small>Ver na loja ›</small></a></li>
+<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/30pqAayrnv"><img src="img/04-pecas-trabalho/capa-44ccdfa6.jpg" alt="" width="56" height="56" loading="lazy"><b>Blusa manga 3/4 com decote V</b><small>Ver na loja ›</small></a></li>
+<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/gRvOIGbo8"><img src="img/04-pecas-trabalho/capa-3d9bcb93.jpg" alt="" width="56" height="56" loading="lazy"><b>Vestido midi canelado com fenda</b><small>Ver na loja ›</small></a></li>
+<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/6L6I8j8JRR"><img src="img/04-pecas-trabalho/capa-43da4fa0.jpg" alt="" width="56" height="56" loading="lazy"><b>Saia longa plissada</b><small>Ver na loja ›</small></a></li>
+<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/3LSgZCxb81"><img src="img/04-pecas-trabalho/capa-4c33826f.jpg" alt="" width="56" height="56" loading="lazy"><b>Blusa manga princesa</b><small>Ver na loja ›</small></a></li>
+<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/8VAmiiHavh"><img src="img/04-pecas-trabalho/capa-8587149b.jpg" alt="" width="56" height="56" loading="lazy"><b>Calça reta de alfaiataria</b><small>Ver na loja ›</small></a></li>
+  </ul>
+  <p id="vazio" role="status" hidden>Não achei nada com esse nome. Tente outra palavra.</p>
   <h2>Quem escolhe os achados</h2>
   <div class="equipe">
     <a class="cartao pessoa" href="https://www.instagram.com/laravasques.oficial/">
@@ -62,24 +84,6 @@ li a:active, .canal:active { transform: translate(4px, 4px); box-shadow: 0 0 0 v
     </a>
   </div>
 
-  <h2>Os achados</h2>
-  <div class="filtro">
-    <input type="search" id="busca" placeholder="Procure pelo nome do produto" aria-label="Procure pelo nome do produto" autocomplete="off">
-    <div><button type="button" data-cat="" aria-pressed="true">Tudo</button><button type="button" data-cat="Roupas" aria-pressed="false">Roupas</button><button type="button" data-cat="Praia e viagem" aria-pressed="false">Praia e viagem</button><button type="button" data-cat="Casa e cozinha" aria-pressed="false">Casa e cozinha</button><button type="button" data-cat="Tecnologia" aria-pressed="false">Tecnologia</button></div>
-  </div>
-  <ul id="lista">
-<li data-cat="Tecnologia"><a rel="sponsored nofollow" href="https://s.shopee.com.br/20xzv8k414">Carregador turbo</a></li>
-<li data-cat="Praia e viagem"><a rel="sponsored nofollow" href="https://s.shopee.com.br/4qI4uh9Tim">Cadeira de praia Mor</a></li>
-<li data-cat="Casa e cozinha"><a rel="sponsored nofollow" href="https://s.shopee.com.br/115KkeznPP">Cascata de luz Natal</a></li>
-<li data-cat="Praia e viagem"><a rel="sponsored nofollow" href="https://s.shopee.com.br/8VBIlvmQm3">Conjunto capa de chuva</a></li>
-<li data-cat="Casa e cozinha"><a rel="sponsored nofollow" href="https://s.shopee.com.br/2gDU42B4s5">Garrafa térmica Hilee</a></li>
-<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/30pqAayrnv">Blusa manga 3/4 com decote V</a></li>
-<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/gRvOIGbo8">Vestido midi canelado com fenda</a></li>
-<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/6L6I8j8JRR">Saia longa plissada</a></li>
-<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/3LSgZCxb81">Blusa manga princesa</a></li>
-<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/8VAmiiHavh">Calça reta de alfaiataria</a></li>
-  </ul>
-  <p id="vazio" role="status" hidden>Não achei nada com esse nome. Tente outra palavra.</p>
   <a class="canal" href="https://t.me/vaiquevalebr">Mais achados todo dia no canal do Telegram ↗</a>
   <p class="nota">#publi: links de afiliado da Vai Que Vale. Se você comprar por eles, podemos receber comissão, sem custo extra. Confira o preço na loja: ele pode mudar.</p>
   <p class="nota"><a href="privacidade/">Privacidade</a> · <a href="termos/">Termos</a></p>
