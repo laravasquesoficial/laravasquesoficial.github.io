@@ -18,12 +18,13 @@
 * { box-sizing: border-box; margin: 0; }
 body { background: #fff; color: var(--tinta); font: 16px/1.5 "Manrope", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 main { max-width: 560px; margin: 0 auto; padding-bottom: 40px; }
-header { background: var(--amarelo); border-radius: 0 0 28px 28px; padding: 22px 20px 26px; }
-.marca { display: flex; align-items: center; gap: 10px; }
-.marca img { width: 56px; height: auto; }
-h1 { margin-top: 18px; font-size: clamp(34px, 10vw, 44px); line-height: 1.02; font-weight: 800; letter-spacing: -.035em; }
-.lema { margin-top: 8px; font-size: 16px; font-weight: 600; max-width: 30ch; }
-.filtro { display: none; padding: 18px 16px 4px; }
+header { position: sticky; top: 0; z-index: 2; background: var(--amarelo); padding: 10px 16px 12px; }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.marca img { width: 46px; height: auto; display: block; }
+.barra a { padding: 9px 14px; border-radius: 999px; background: var(--tinta); color: var(--amarelo); font-size: 13px; font-weight: 800; text-decoration: none; }
+h1 { margin: 16px 16px 0; font-size: 26px; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; }
+.lema { margin: 4px 16px 0; font-size: 15px; color: var(--apoio); }
+.filtro { display: none; padding: 14px 16px 4px; }
 .js .filtro { display: block; }
 .filtro input { width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--chao); color: inherit; font: inherit; font-weight: 600; }
 .filtro input::placeholder { color: var(--apoio); }
@@ -41,10 +42,16 @@ li small { margin-top: auto; display: block; padding: 9px 10px; border-radius: 9
 li > a:active .foto, li > a:active small { transform: scale(.97); }
 li > span { grid-column: 1 / -1; padding: 24px; border-radius: 16px; background: var(--chao); text-align: center; font-weight: 700; }
 #vazio { margin: 18px 16px 0; padding: 18px; border-radius: 16px; background: var(--chao); text-align: center; font-weight: 700; }
-.quem { display: flex; align-items: center; gap: 12px; margin: 34px 16px 0; padding: 12px 14px; border-radius: 16px; background: var(--chao); color: inherit; text-decoration: none; }
-.quem img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; }
-.quem b { display: block; font-size: 15px; line-height: 1.3; }
-.quem span { display: block; font-size: 14px; color: var(--apoio); }
+.time { margin: 40px 0 0; }
+.time h2 { margin: 0 16px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.time p { margin: 2px 16px 0; font-size: 14px; color: var(--apoio); }
+.pessoas { display: flex; gap: 12px; overflow-x: auto; padding: 14px 16px 4px; scrollbar-width: none; }
+.pessoas::-webkit-scrollbar { display: none; }
+.pessoa { flex: none; width: 150px; padding: 16px 12px; border-radius: 18px; background: var(--chao); color: inherit; text-decoration: none; text-align: center; }
+.pessoa img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--amarelo); }
+.pessoa b { display: block; margin-top: 8px; font-size: 15px; line-height: 1.25; }
+.pessoa span { display: block; font-size: 13px; color: var(--apoio); }
+.pessoa small { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: var(--tinta); color: var(--amarelo); font-size: 12px; font-weight: 800; }
 .canal { display: block; margin: 14px 16px 0; padding: 16px; border-radius: 999px; background: var(--tinta); color: var(--amarelo); font-weight: 800; text-decoration: none; text-align: center; }
 .nota { margin: 22px 20px 0; font-size: 13px; color: var(--apoio); text-align: center; }
 .nota a { color: inherit; }
@@ -56,20 +63,38 @@ li > span { grid-column: 1 / -1; padding: 24px; border-radius: 16px; background:
 <body>
 <main>
   <header>
-    <div class="marca"><img src="logo.png" alt="Vai Que Vale" width="248" height="252"></div>
-    <h1>Viu no vídeo?<br>Tá aqui.</h1>
-    <p class="lema">Toque no produto para abrir direto na loja.</p>
+    <div class="barra">
+      <span class="marca"><img src="logo.png" alt="Vai Que Vale" width="248" height="252"></span>
+      <a href="https://t.me/vaiquevalebr">Achados no Telegram</a>
+    </div>
   </header>
+  <h1>Viu no vídeo? Tá aqui.</h1>
+  <p class="lema">Toque no produto e abra direto na loja.</p>
 
   <div class="filtro">
     <input type="search" id="busca" placeholder="Procurar produto" aria-label="Procurar produto" autocomplete="off">
-    <div class="chips"><button type="button" data-cat="" aria-pressed="true">Tudo</button><button type="button" data-cat="Roupas" aria-pressed="false">Roupas</button><button type="button" data-cat="Praia e viagem" aria-pressed="false">Praia e viagem</button><button type="button" data-cat="Casa e cozinha" aria-pressed="false">Casa e cozinha</button><button type="button" data-cat="Tecnologia" aria-pressed="false">Tecnologia</button></div>
+    <div class="chips"><button type="button" data-cat="" aria-pressed="true">Tudo</button><button type="button" data-cat="Roupas" aria-pressed="false">Roupas</button><button type="button" data-cat="Praia e viagem" aria-pressed="false">Praia e viagem</button><button type="button" data-cat="Casa e cozinha" aria-pressed="false">Casa e cozinha</button><button type="button" data-cat="Tecnologia" aria-pressed="false">Tecnologia</button><button type="button" data-cat="Crianças" aria-pressed="false">Crianças</button><button type="button" data-cat="Outros" aria-pressed="false">Outros</button></div>
   </div>
   <ul id="lista">
 <li data-cat="Tecnologia"><a rel="sponsored nofollow" href="https://s.shopee.com.br/4B2Uae0SHm"><span class="foto"><img src="img/20261222-reel-carregador-turbo/capa-f6e150cd.jpg" alt="" width="480" height="480" loading="eager"><em>Novo</em></span><b>Carregador turbo</b><small>Ver na Shopee</small></a></li>
-<li data-cat="Praia e viagem"><a rel="sponsored nofollow" href="https://s.shopee.com.br/70MfxqyOpF"><span class="foto"><img src="img/20261218-reel-cadeira-de-praia/capa-699c77b8.jpg" alt="" width="480" height="480" loading="eager"></span><b>Cadeira de praia Mor</b><small>Ver na Shopee</small></a></li>
-<li data-cat="Casa e cozinha"><a rel="sponsored nofollow" href="https://s.shopee.com.br/80FD9gyeH5"><span class="foto"><img src="img/20261217-reel-cascata-de-luz/capa-7c8c3c43.jpg" alt="" width="480" height="480" loading="eager"></span><b>Cascata de luz Natal</b><small>Ver na Shopee</small></a></li>
-<li data-cat="Praia e viagem"><a rel="sponsored nofollow" href="https://s.shopee.com.br/5qAiZiFhEG"><span class="foto"><img src="img/20261215-reel-conjunto-capa-de/capa-414e39aa.jpg" alt="" width="480" height="480" loading="eager"></span><b>Conjunto capa de chuva</b><small>Ver na Shopee</small></a></li>
+<li data-cat="Praia e viagem"><a rel="sponsored nofollow" href="https://s.shopee.com.br/5LERzrUwui"><span class="foto"><img src="img/videos/capa-4829cee4.jpg" alt="" width="480" height="480" loading="eager"></span><b>Mochila Térmica Grande Capacidade Cooler Portátil</b><small>Ver na Shopee</small></a></li>
+<li data-cat="Outros"><a rel="sponsored nofollow" href="https://meli.la/25u1x4C"><span class="foto"><img src="img/videos/capa-f1463a01.jpg" alt="" width="480" height="480" loading="eager"></span><b>Kit Recarga Ar Condicionado Automotivo C/aplicador</b><small>Ver na Mercado Livre</small></a></li>
+<li data-cat="Praia e viagem"><a rel="sponsored nofollow" href="https://s.shopee.com.br/5qAiambqSW"><span class="foto"><img src="img/videos/capa-c6da1ee7.jpg" alt="" width="480" height="480" loading="eager"></span><b>Garrafa 1700</b><small>Ver na Shopee</small></a></li>
+<li data-cat="Praia e viagem"><a rel="sponsored nofollow" href="https://s.shopee.com.br/8Ks3ZNWJci"><span class="foto"><img src="img/videos/capa-90fca67f.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Colchão de Ar Inflável Resistente Camping</b><small>Ver na Shopee</small></a></li>
+<li data-cat="Crianças"><a rel="sponsored nofollow" href="https://meli.la/1hJNa3X"><span class="foto"><img src="img/videos/capa-ca6ea4c5.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Trampolim Jump Profissional Com Capa Saia</b><small>Ver na Mercado Livre</small></a></li>
+<li data-cat="Casa e cozinha"><a rel="sponsored nofollow" href="https://s.shopee.com.br/8VBTlgexei"><span class="foto"><img src="img/videos/capa-906686f3.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Mini Ar Condicionado USB com LED</b><small>Ver na Shopee</small></a></li>
+<li data-cat="Crianças"><a rel="sponsored nofollow" href="https://s.shopee.com.br/6VQPO0qUgv"><span class="foto"><img src="img/videos/capa-7c6f03eb.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Prancha Bodyboard Infantil 74x45cm Criança Praia</b><small>Ver na Shopee</small></a></li>
+<li data-cat="Casa e cozinha"><a rel="sponsored nofollow" href="https://meli.la/14AGWKi"><span class="foto"><img src="img/videos/capa-32c95106.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Mini Motosserra A Bateria 6 Pol</b><small>Ver na Mercado Livre</small></a></li>
+<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://meli.la/12h863k"><span class="foto"><img src="img/videos/capa-45a7d30d.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Kit Capa De Chuva Roupa Conjunto</b><small>Ver na Mercado Livre</small></a></li>
+<li data-cat="Outros"><a rel="sponsored nofollow" href="https://meli.la/2AxLoxs"><span class="foto"><img src="img/videos/capa-f326bfac.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Chave De Impacto Kinetx 68vf Brushless</b><small>Ver na Mercado Livre</small></a></li>
+<li data-cat="Praia e viagem"><a rel="sponsored nofollow" href="https://s.shopee.com.br/70MfxqyOpF"><span class="foto"><img src="img/20261218-reel-cadeira-de-praia/capa-699c77b8.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Cadeira de praia Mor</b><small>Ver na Shopee</small></a></li>
+<li data-cat="Casa e cozinha"><a rel="sponsored nofollow" href="https://s.shopee.com.br/AKd7x3lBHl"><span class="foto"><img src="img/videos/capa-183cb085.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Ventilador Soprador De Ar Turbo 130000</b><small>Ver na Shopee</small></a></li>
+<li data-cat="Outros"><a rel="sponsored nofollow" href="https://meli.la/17GAdAA"><span class="foto"><img src="img/videos/capa-4bef96b7.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Kit Chave Impacto 2 Baterias 48v</b><small>Ver na Mercado Livre</small></a></li>
+<li data-cat="Casa e cozinha"><a rel="sponsored nofollow" href="https://s.shopee.com.br/80FD9gyeH5"><span class="foto"><img src="img/20261217-reel-cascata-de-luz/capa-7c8c3c43.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Cascata de luz Natal</b><small>Ver na Shopee</small></a></li>
+<li data-cat="Crianças"><a rel="sponsored nofollow" href="https://s.shopee.com.br/115SpuT1ye"><span class="foto"><img src="img/videos/capa-515da2d1.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Prancha Bodyboard Grande 101x57cm Adulto Infantil</b><small>Ver na Shopee</small></a></li>
+<li data-cat="Roupas"><a rel="sponsored nofollow" href="https://meli.la/184enp7"><span class="foto"><img src="img/videos/capa-75e91404.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Kit 6 Cuecas Boxer Lupo Poliamida</b><small>Ver na Mercado Livre</small></a></li>
+<li data-cat="Praia e viagem"><a rel="sponsored nofollow" href="https://s.shopee.com.br/5qAiZiFhEG"><span class="foto"><img src="img/20261215-reel-conjunto-capa-de/capa-414e39aa.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Conjunto capa de chuva</b><small>Ver na Shopee</small></a></li>
+<li data-cat="Crianças"><a rel="sponsored nofollow" href="https://meli.la/14NjVPp"><span class="foto"><img src="img/videos/capa-332fe2b4.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Atentu Patinete Infantil Menina Menino Adulto</b><small>Ver na Mercado Livre</small></a></li>
 <li data-cat="Casa e cozinha"><a rel="sponsored nofollow" href="https://s.shopee.com.br/4fylBZOXPO"><span class="foto"><img src="img/05-reel-garrafa-lara/capa-b92c57d1.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Garrafa térmica Hilee</b><small>Ver na Shopee</small></a></li>
 <li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/6fjpZFPitD"><span class="foto"><img src="img/04-pecas-trabalho/capa-44ccdfa6.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Blusa manga 3/4 com decote V</b><small>Ver na Shopee</small></a></li>
 <li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/8VBTkcNUGy"><span class="foto"><img src="img/04-pecas-trabalho/capa-3d9bcb93.jpg" alt="" width="480" height="480" loading="lazy"></span><b>Vestido midi canelado com fenda</b><small>Ver na Shopee</small></a></li>
@@ -79,10 +104,11 @@ li > span { grid-column: 1 / -1; padding: 24px; border-radius: 16px; background:
   </ul>
   <p id="vazio" role="status" hidden>Nenhum produto com esse nome. Tente outra palavra ou toque em Tudo.</p>
 
-  <a class="quem" href="https://www.instagram.com/laravasques.oficial/">
-    <img src="foto.jpg" alt="" width="48" height="48">
-    <div><b>Escolhidos pela Lara Vasques</b><span>Ver o Instagram dela</span></div>
-  </a>
+  <section class="time" aria-labelledby="time">
+    <h2 id="time">Conheça nossos influenciadores</h2>
+    <p>Quem testa e indica os achados.</p>
+    <div class="pessoas"><a class="pessoa" href="https://www.instagram.com/laravasques.oficial/"><img src="foto.jpg" alt="" width="84" height="84"><b>Lara Vasques</b><span>@laravasques.oficial</span><small>Ver perfil</small></a></div>
+  </section>
   <a class="canal" href="https://t.me/vaiquevalebr">Receber achados todo dia no Telegram</a>
   <p class="nota">#publi: links de afiliado da Vai Que Vale. Se você comprar por eles, podemos receber comissão, sem custo extra. O preço é o da loja e pode mudar.</p>
   <p class="nota"><a href="privacidade/">Privacidade</a> e <a href="termos/">Termos</a></p>
