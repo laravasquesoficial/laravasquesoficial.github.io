@@ -3,41 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lara Vasques | achados</title>
+<title>Vai Que Vale | achados com o link certinho</title>
+<meta name="description" content="Achadinhos da Shopee e do Mercado Livre escolhidos pela Vai Que Vale e pelas nossas influenciadoras.">
+<meta name="theme-color" content="#ffd400">
+<link rel="icon" href="logo.png">
 <style>
+/* Cara do Vai Que Vale (22/12/2026): amarelo, preto e o "!" vermelho do logo. */
+:root { --amarelo: #ffd400; --preto: #111; --vermelho: #e60012; --papel: #fffdf3; --suave: #4a4a4a; }
 * { box-sizing: border-box; margin: 0; }
-body { background: #f7ebe4; color: #2b1d1a; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; }
-main { max-width: 480px; margin: 0 auto; padding: 44px 20px 48px; }
-.foto { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; }
-h1 { font-size: 24px; margin-top: 12px; }
-.frase { margin: 2px 0 26px; }
-ul { list-style: none; padding: 0; display: grid; gap: 14px; }
-li a, li span { display: block; padding: 18px 20px; border-radius: 18px; background: #fff; color: inherit; font-weight: 700; text-decoration: none; }
-li a:hover, li a:focus-visible { background: #2b1d1a; color: #fff; }
-.filtro { display: none; margin-bottom: 18px; }
+body { background: var(--amarelo); color: var(--preto); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 480px; margin: 0 auto; padding: 32px 18px 40px; }
+header { text-align: center; }
+.logo { width: 124px; height: auto; display: block; margin: 0 auto; }
+.lema { margin: 10px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+.lema em { font-style: normal; color: var(--vermelho); }
+h2 { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; margin: 30px 0 10px; }
+.cartao { background: var(--papel); border: 2.5px solid var(--preto); border-radius: 16px; box-shadow: 4px 4px 0 var(--preto); }
+.equipe { display: grid; gap: 12px; }
+.pessoa { display: flex; align-items: center; gap: 14px; padding: 12px 14px; color: inherit; text-decoration: none; }
+.pessoa img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--preto); flex: none; }
+.pessoa b { display: block; font-size: 18px; line-height: 1.2; }
+.pessoa span { display: block; font-size: 15px; color: var(--suave); }
+.pessoa i { margin-left: auto; font-style: normal; font-weight: 800; font-size: 22px; }
+ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+li a, li span { display: block; padding: 16px 18px; color: inherit; font-weight: 750; text-decoration: none; text-align: center;
+  background: var(--papel); border: 2.5px solid var(--preto); border-radius: 16px; box-shadow: 4px 4px 0 var(--preto);
+  transition: transform .08s, box-shadow .08s; }
+li a:hover, a.pessoa:hover, .canal:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--preto); }
+li a:active, .canal:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--preto); }
+.filtro { display: none; margin-bottom: 14px; }
 .js .filtro { display: block; }
-.filtro input { width: 100%; padding: 14px 18px; border: 1px solid #b89c90; border-radius: 18px; background: #fff; color: inherit; font: inherit; }
+.filtro input { width: 100%; padding: 13px 16px; border: 2.5px solid var(--preto); border-radius: 16px; background: var(--papel); color: inherit; font: inherit; }
 .filtro div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
-.filtro button { min-height: 44px; padding: 8px 16px; border: 1px solid #b89c90; border-radius: 22px; background: none; color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
-.filtro button[aria-pressed=true] { background: #2b1d1a; border-color: #2b1d1a; color: #fff; }
-:focus-visible { outline: 3px solid #a8573a; outline-offset: 2px; }
+.filtro button { min-height: 44px; padding: 8px 16px; border: 2.5px solid var(--preto); border-radius: 22px; background: var(--papel); color: inherit; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.filtro button[aria-pressed=true] { background: var(--preto); color: var(--amarelo); }
+:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 3px; }
 [hidden] { display: none !important; }
-.nota { margin-top: 28px; font-size: 14px; color: #6b5550; }
+#vazio { text-align: center; font-weight: 700; margin-top: 8px; }
+.canal { display: block; margin-top: 22px; padding: 16px 18px; border-radius: 16px; background: var(--preto); color: var(--amarelo); font-weight: 800; text-decoration: none; text-align: center; box-shadow: 4px 4px 0 var(--vermelho); transition: transform .08s, box-shadow .08s; }
+.nota { margin-top: 22px; font-size: 14px; color: #2d2d2d; text-align: center; }
 .nota a { color: inherit; }
-.canal { display: block; margin-top: 22px; padding: 16px 20px; border: 2px solid #2b1d1a; border-radius: 18px; color: inherit; font-weight: 700; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <main>
-  <img class="foto" src="foto.jpg" alt="Lara Vasques" width="112" height="112">
-  <h1>@laravasques.oficial</h1>
-  <p class="frase">Meus achados com o link certinho</p>
+  <header>
+    <img class="logo" src="logo.png" alt="Vai Que Vale" width="248" height="252">
+    <p class="lema">Achado bom, preço bom, link certinho.</p>
+  </header>
+
+  <h2>Quem escolhe os achados</h2>
+  <div class="equipe">
+    <a class="cartao pessoa" href="https://www.instagram.com/laravasques.oficial/">
+      <img src="foto.jpg" alt="" width="64" height="64">
+      <div><b>Lara Vasques</b><span>@laravasques.oficial</span><span>Dicas pro dia a dia, praia e casa</span></div>
+      <i aria-hidden="true">↗</i>
+    </a>
+  </div>
+
+  <h2>Os achados</h2>
   <div class="filtro">
     <input type="search" id="busca" placeholder="Procure pelo nome do produto" aria-label="Procure pelo nome do produto" autocomplete="off">
-    <div><button type="button" data-cat="" aria-pressed="true">Tudo</button><button type="button" data-cat="Roupas" aria-pressed="false">Roupas</button><button type="button" data-cat="Praia e viagem" aria-pressed="false">Praia e viagem</button><button type="button" data-cat="Casa e cozinha" aria-pressed="false">Casa e cozinha</button><button type="button" data-cat="Crianças" aria-pressed="false">Crianças</button></div>
+    <div><button type="button" data-cat="" aria-pressed="true">Tudo</button><button type="button" data-cat="Roupas" aria-pressed="false">Roupas</button><button type="button" data-cat="Praia e viagem" aria-pressed="false">Praia e viagem</button><button type="button" data-cat="Casa e cozinha" aria-pressed="false">Casa e cozinha</button></div>
   </div>
   <ul id="lista">
-<li data-cat="Crianças"><a rel="sponsored nofollow" href="https://s.shopee.com.br/1gL6WjEdUa">Kit mini trave golzinho</a></li>
 <li data-cat="Praia e viagem"><a rel="sponsored nofollow" href="https://s.shopee.com.br/4qI4uh9Tim">Cadeira de praia Mor</a></li>
 <li data-cat="Casa e cozinha"><a rel="sponsored nofollow" href="https://s.shopee.com.br/115KkeznPP">Cascata de luz Natal</a></li>
 <li data-cat="Praia e viagem"><a rel="sponsored nofollow" href="https://s.shopee.com.br/8VBIlvmQm3">Conjunto capa de chuva</a></li>
@@ -49,7 +79,7 @@ li a:hover, li a:focus-visible { background: #2b1d1a; color: #fff; }
 <li data-cat="Roupas"><a rel="sponsored nofollow" href="https://s.shopee.com.br/8VAmiiHavh">Calça reta de alfaiataria</a></li>
   </ul>
   <p id="vazio" role="status" hidden>Não achei nada com esse nome. Tente outra palavra.</p>
-  <a class="canal" href="https://t.me/vaiquevalebr">Mais achados todo dia no canal do Vai Que Vale</a>
+  <a class="canal" href="https://t.me/vaiquevalebr">Mais achados todo dia no canal do Telegram ↗</a>
   <p class="nota">#publi: links de afiliado da Vai Que Vale. Se você comprar por eles, podemos receber comissão, sem custo extra. Confira o preço na loja: ele pode mudar.</p>
   <p class="nota"><a href="privacidade/">Privacidade</a> · <a href="termos/">Termos</a></p>
 </main>
